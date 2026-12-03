@@ -1,6 +1,6 @@
 ---
 title: "The abstractions we already handed off"
-description: "From C to Java to Python, every major abstraction made programming easier and opened the field to more people. This time the abstraction is different."
+description: "Every major abstraction removed friction and kept the reasoning, which is what widened the field. The next one is different, because it threatens to move the human out of the loop."
 pubDate: 2026-12-02
 tags: ["Software Engineering", "AI", "Programming", "Opinion"]
 ---
@@ -14,20 +14,38 @@ A quote from High Performance Python (3rd Edition), by Micha Gorelick and Ian Oz
 
 > A second, more fundamental problem comes from Python's dynamic types and the language not being compiled. As many C programmers have learned throughout the years, the compiler is often smarter than you are. When compiling code that is typed and static, the compiler can do many tricks to change the way things are laid out and how the CPU will run certain instructions in order to optimize them.
 
-We have always been reliant on abstractions that seem more intelligent than us.
+The quote is about a specific thing: dynamic typing versus static compilation. But it is one instance of a general pattern. We have always built tools that reason more than the person using them, and every time, the skill that got handed off was a mechanical one, not the reasoning one.
 
-Python is one of those abstractions. It had the same effect AI is having today, just on a much smaller scale. It made it far easier for non-engineers to write complex software without worrying about low-level system details. As a result, coding became accessible to segments of the population you would not necessarily expect: researchers in mathematics, physics, genetics, meteorology, and more.
+## Python did not remove the reasoning. It removed the friction
 
-We are living through the same thing again, with much more pronounced effects.
+Python's real achievement was not that it is "easy". It is that it removed systems friction while leaving the reasoning surface intact.
 
-## Every step made the field wider
+A researcher doing weather modeling in Python still has to understand the physics and the numerics. What they no longer had to understand was `malloc` and linker errors and type ceremony. NumPy and the ecosystem around it made scientific computing accessible to domains that had no interest in being systems programmers. That shift is real and well documented: astronomy, genetics, meteorology, econometrics all adopted Python because it let them spend their attention on the domain instead of the machine.
 
-This is not new either. We have always been good at making it easier for wider portions of the population to get into the field.
+Notice what did not happen. Nobody forgot the physics. The reasoning stayed where it always was; only the friction went away. That is the honest description of every good abstraction, and it is also the honest description of what AI-assisted coding is trying to do: remove the friction of expressing intent in a low-level language, while leaving the reasoning about the problem in your hands.
 
-C is much easier to learn and work with than assembly. Java is much easier than C. PHP, Python, and JavaScript are much easier than Java. Each step traded a hard skill for a more productive one, and each step let more people build software.
+## "Easier" is the wrong word
 
-At some point we needed C because we were building the building blocks of a tech-reliant world. Can you imagine the internet working without C abstractions and interoperability for TCP/IP and Ethernet cards? C was necessary as an abstraction, because writing all of those drivers in assembly would have been a nightmare, especially once they needed to be integrated cleanly into OS kernels.
+The standard telling of our history is a ladder of increasing ease: C is easier than assembly, Java easier than C, Python easier than Java. That telling is not wrong, but "easier" hides what is actually happening, and what is hidden matters for the AI question.
 
-The thing is, those abstractions did not come with the caveat that they might eventually remove us from the loop. This one does.
+Each step was a trade, not a pure win. C did not make assembly obsolete; it made whole classes of programs tractable and portable, while assembly survived in the narrow places where manual control still pays. Java did not make C obsolete; it traded manual memory management for a garbage collector and a virtual machine, and paid for that in control and in performance. Python traded raw speed for expressiveness. Every step gave up some control and some predictability, and in exchange more programs got written, by more people, with fewer mechanical errors.
+
+And every step left a residue: a smaller, more specialized group that keeps doing the old thing where the trade does not pay. The point is not that we "lost" the old skill. The point is that the old skill became a specialty, and a new, higher-level skill became the entry requirement.
+
+## Fixing the "internet without C" line
+
+I used to say the internet could not work without "C abstractions" for TCP/IP and Ethernet. That phrasing is sloppy. TCP/IP is a protocol, and Ethernet is hardware. What is true is that the software those things depend on, the kernel network stacks and the device drivers and the socket layers, is written in C, and increasingly in Rust, because that layer has to be close to the hardware and predictable in its behavior.
+
+C is not a mystical force holding the internet together. It is the substrate a specific, important layer happens to be built on. That is worth being precise about, because it matters for the next argument. C is where the reasoning about the machine lives, and that layer of the stack is not going anywhere.
+
+## The thing that is actually new
+
+Here is where this abstraction stops resembling the previous ones.
+
+Every prior abstraction moved the human up a level but kept a human in the loop, holding the intent. When the compiler emitted assembly, you could, in principle, open the output and see what it did, and the tests you wrote checked the result. The reasoning had moved, but it had not disappeared, and it was still yours.
+
+This next abstraction is different. Natural language becomes the specification, and the translation is a probabilistic model whose internals nobody fully audits. You cannot open the layer below and check the reasoning, because there is no legible layer below, just weights. That is not "one more step up the ladder". It is a step where the ability to inspect the layer below evaporates.
+
+That is the caveat worth taking seriously, and it is the reason the last piece has to get the forward-looking part right.
 
 Continue to [Part 3: What comes after hand-written code](/blog/what-comes-after-hand-written-code).
