@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const offers = [
+  {
+    id: 'integration',
+    name: 'Integration Health Check',
+    problem: 'Your team is seeing failed API calls, inconsistent data between systems, or an integration nobody fully understands. You need clarity before you commit to a fix.',
+    deliverables: [
+      'A written review of the current integration: data flow, failure points and error handling',
+      'Root-cause hypotheses for the failures you are seeing, ranked by likelihood and impact',
+      'A prioritized remediation plan with a rough estimate of the work involved',
+    ],
+    boundaries: 'A health check is a focused review, not a rewrite. It ends with a plan you can implement yourself or hand to me for the next step.',
+    evidence: { href: '/case-study-checkout-reliability.html', label: 'How I diagnose integration failures' },
+  },
+  {
+    id: 'integration-rescue',
+    name: 'Integration Rescue Sprint',
+    problem: 'An existing integration is broken or unreliable, and it is already costing you time, money or customer trust. You need it fixed, tested and documented.',
+    deliverables: [
+      'The agreed fixes implemented in your codebase',
+      'Tests that cover the failure scenarios you hit in production',
+      'Documentation of what changed and how to operate it',
+      'A handover session so your team can maintain it going forward',
+    ],
+    boundaries: 'A sprint is scoped to agreed fixes. I do not guarantee a root cause is resolvable before I have assessed your access, code and data.',
+    evidence: { href: '/case-study-checkout-reliability.html', label: 'A recent integration rescue' },
+  },
+  {
+    id: 'backend',
+    name: 'Backend Engineering Sprint',
+    problem: 'Your team or agency has a scoped backlog of backend work and needs additional, reliable engineering capacity to ship it.',
+    deliverables: [
+      'Tested, reviewed implementation delivered as pull requests to your repository',
+      'APIs, services, data pipelines or automation built to your existing standards',
+      'Documentation and, where useful, automated tests in your CI',
+    ],
+    boundaries: 'A sprint delivers the agreed scope. It is not a retainer; follow-up work is scoped and agreed separately.',
+    evidence: { href: '/case-study-3.html', label: 'Backend and data work I have shipped' },
+  },
+  {
+    id: 'audit',
+    name: 'Salesforce Technical Audit',
+    problem: 'Your Apex has grown complex: multiple triggers per object, unclear execution order, governor-limit pressure, or technical debt that makes every change risky.',
+    deliverables: [
+      'An architecture assessment of your org\u2019s automation and trigger code',
+      'A prioritized list of risks and technical debt, with impact and effort estimates',
+      'Concrete, sequenced recommendations for modernization',
+    ],
+    boundaries: 'An audit is a review and a plan. Implementation of the recommendations is scoped and priced separately.',
+    evidence: { href: '/case-study-1.html', label: 'A trigger architecture modernization' },
+  },
+];
+
+const models = [
+  { title: 'Fixed-scope projects', body: 'A defined problem, a written plan of work and a fixed price agreed before I start.' },
+  { title: 'Short-term engineering support', body: 'Focused sprints of 1\u20133 weeks that slot into your existing delivery process.' },
+  { title: 'Paid diagnostics', body: 'When the problem is unclear, a short paid assessment clarifies it before any larger commitment.' },
+];
+---
+
+<BaseLayout
+  title="Services | Raouf Ben Hassine"
+  description="Fixed-scope integration, backend and Salesforce consulting: health checks, rescue sprints, backend engineering and technical audits."
+  currentPath="/services"
+>
+  <section class="page-hero container">
+    <p class="eyebrow">Services</p>
+    <h1>Focused engineering work, scoped and priced up front.</h1>
+    <p class="lede">
+      I help businesses and agencies fix, integrate and improve the systems that run their operations. Most work is delivered as a fixed-scope engagement with a written plan and a price agreed before implementation.
+    </p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>Engagement models</h2>
+      <p>Pricing is agreed after a short scoping conversation. It depends on the size and state of your system, not a fixed menu.</p>
+    </div>
+    <div class="cards">
+      {models.map((m) => (
+        <div class="card">
+          <h3>{m.title}</h3>
+          <p>{m.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>What I offer</h2>
+      <p>Each engagement below is defined by the problem it solves, what you receive, and where its limits are.</p>
+    </div>
+
+    {offers.map((o) => (
+      <div id={o.id} class="offer" style="border-top: 1px solid var(--border); padding: 28px 0; margin-bottom: 8px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.25rem;">{o.name}</h3>
+        <p style="margin: 0 0 14px;"><strong style="color: var(--text);">The problem:</strong> {o.problem}</p>
+        <p style="margin: 0 0 6px;"><strong style="color: var(--text);">What you get:</strong></p>
+        <ul style="margin: 0 0 14px; padding-left: 20px; color: var(--muted);">
+          {o.deliverables.map((d) => <li style="margin: 4px 0;">{d}</li>)}
+        </ul>
+        <p style="margin: 0 0 14px;"><strong style="color: var(--text);">Boundaries:</strong> {o.boundaries}</p>
+        <p style="margin: 0 0 16px;"><a href={o.evidence.href}>{o.evidence.label} &rarr;</a></p>
+        <a class="btn btn-secondary" href="/contact">Discuss this engagement</a>
+      </div>
+    ))}
+
+    <div class="cta-band" style="margin: 32px 0 0;">
+      <h2>Not sure which fits?</h2>
+      <p>Describe the system and the problem. I will tell you which engagement makes sense, or whether the answer is a short paid assessment first.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/contact">Describe your project</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

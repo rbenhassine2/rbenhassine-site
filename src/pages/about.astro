@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | Raouf Ben Hassine"
+  description="Independent software engineering consultant: background, working style and verified skills in Python, PostgreSQL, Salesforce and Odoo."
+  currentPath="/about"
+>
+  <section class="page-hero container">
+    <img class="headshot" src="/me.png" alt="Portrait of Raouf Ben Hassine" width="112" height="112">
+    <p class="eyebrow">About</p>
+    <h1>Independent software engineering consultant.</h1>
+    <p class="lede">
+      I specialize in backend engineering and systems integration: the Python, PostgreSQL, Salesforce and Odoo work that keeps a business's systems connected and reliable.
+    </p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>Background</h2>
+    </div>
+    <p>
+      For six years I have built, refactored and integrated business systems, mostly within a US education company and its ecosystem. That work has included Salesforce Service Cloud (Apex, trigger architecture, Lightning migrations), Python backends (Django, FastAPI, Starlette), PostgreSQL data pipelines, and Odoo.
+    </p>
+    <p>
+      Because I work across both the CRM side and the backend side, integrations are not handed off between separate people. I own the whole path, which is where most integration projects go wrong.
+    </p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>What I work with</h2>
+    </div>
+    <div class="stack">
+      <div class="stack-col py">
+        <h3><span class="dot"></span>Python &amp; backend</h3>
+        <ul>
+          <li>FastAPI, Starlette, Django &amp; DRF</li>
+          <li>PostgreSQL, async pipelines</li>
+          <li>Webhooks and sync handlers</li>
+          <li>Docker, GitHub Actions, Linux</li>
+        </ul>
+      </div>
+      <div class="stack-col sf">
+        <h3><span class="dot"></span>Salesforce</h3>
+        <ul>
+          <li>Apex &amp; trigger architecture</li>
+          <li>Service Cloud &amp; Lightning</li>
+          <li>REST &amp; Bulk APIs</li>
+          <li>Visualforce &rarr; Lightning migrations</li>
+        </ul>
+      </div>
+      <div class="stack-col odoo">
+        <h3><span class="dot"></span>Odoo</h3>
+        <ul>
+          <li>Custom module development (Odoo 17/19)</li>
+          <li>Salesforce &harr; Odoo sync</li>
+          <li>Data migration &amp; pipelines</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>How I work</h2>
+    </div>
+    <p>
+      I work directly with clients. There is no team behind me, and I do not present it that way. Engagements are fixed-scope and clearly bounded, with a written plan and an agreed price before implementation. I communicate in plain terms, keep you updated, and hand over working code with tests and documentation.
+    </p>
+    <p>
+      I am based in Tunisia (GMT+1), with full overlap of European working hours, and I work in English, French and Arabic.
+    </p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>Credentials</h2>
+    </div>
+    <p>
+      My CV lists my experience, skills and education in detail. <a href="/cv">View my CV</a> &middot; <a href="https://www.linkedin.com/in/rbenhassine/" target="_blank" rel="noreferrer">LinkedIn</a> &middot; <a href="https://github.com/rbenhassine2" target="_blank" rel="noreferrer">GitHub</a>.
+    </p>
+  </section>
+
+  <div class="cta-band">
+    <h2>Want to work together?</h2>
+    <p>If you have an integration, backend or automation challenge, the best next step is a short conversation.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact">Get in touch</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const capabilities = [
+  'Python backend development (FastAPI, Django, Django REST Framework)',
+  'REST and webhook APIs, and asynchronous data pipelines',
+  'Salesforce and Odoo integrations, including bidirectional sync',
+  'PostgreSQL data modeling, migrations and query optimization',
+  'Data synchronization and ETL between business systems',
+  'Application maintenance, debugging and technical troubleshooting',
+];
+
+const models = [
+  { title: 'Fixed-scope projects', body: 'A defined deliverable with a written plan and an agreed price.' },
+  { title: 'Short-term engineering engagements', body: 'Sprint-based support that plugs into your existing delivery cadence.' },
+  { title: 'Prepaid engineering blocks', body: 'Reserve capacity ahead of time and draw it down across projects as needed.' },
+  { title: 'White-label subcontracting', body: 'Where agreed, I work under your brand and process as part of your delivery team.' },
+];
+
+const studies = [
+  {
+    href: '/case-study-3.html',
+    title: 'Salesforce ↔ Odoo synchronization',
+    body: 'A streaming, schema-tolerant sync engine replacing a rigid vendor pipeline, for an ERP integration partner.',
+  },
+  {
+    href: '/case-study-checkout-reliability.html',
+    title: 'Checkout reliability',
+    body: 'Decoupling a checkout portal from slow Salesforce triggers to eliminate timeouts.',
+  },
+];
+---
+
+<BaseLayout
+  title="For agencies | Raouf Ben Hassine"
+  description="Backend and integration engineering support for software agencies, ERP implementation partners and technical consultancies."
+  currentPath="/for-agencies"
+>
+  <section class="page-hero container">
+    <p class="eyebrow">For agencies</p>
+    <h1>Backend and integration engineering support for agencies.</h1>
+    <p class="lede">
+      Need additional engineering capacity for an existing client project? I help software development agencies, ERP implementation partners and technical consultancies deliver scoped backend and integration work.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact">Discuss engineering support</a>
+      <a class="btn btn-secondary" href="/cv">View my CV</a>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>What I can take on</h2>
+      <p>Scoped work your team does not have the capacity or specialist time to deliver.</p>
+    </div>
+    <ul style="padding-left: 20px; color: var(--muted);">
+      {capabilities.map((c) => <li style="margin: 6px 0;">{c}</li>)}
+    </ul>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>Engagement models</h2>
+      <p>Flexible arrangements so we can work the way your delivery process expects.</p>
+    </div>
+    <div class="cards">
+      {models.map((m) => (
+        <div class="card">
+          <h3>{m.title}</h3>
+          <p>{m.body}</p>
+        </div>
+      ))}
+    </div>
+    <p style="margin-top: 22px;">
+      I collaborate through your existing repositories, issue trackers, review processes and documentation, not a parallel process of my own.
+    </p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>Relevant experience</h2>
+    </div>
+    <div class="work">
+      {studies.map((s) => (
+        <a class="work-item" href={s.href}>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>How it works</h2>
+    </div>
+    <ol class="process">
+      <li><strong>Intro</strong><span>A short call to understand the project and the scope you need covered.</span></li>
+      <li><strong>Scope</strong><span>You share the task or backlog; I confirm what I can deliver and how long it will take.</span></li>
+      <li><strong>Agreement</strong><span>Fixed scope and price, or an agreed block of hours for variable work.</span></li>
+      <li><strong>Delivery</strong><span>Pull requests, tests and documentation through your normal review process.</span></li>
+    </ol>
+  </section>
+
+  <div class="cta-band">
+    <h2>Need capacity on a current project?</h2>
+    <p>Tell me what needs building or fixing and your timeline. I will tell you whether and how I can help.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact">Discuss engineering support</a>
+      <a class="btn btn-secondary" href="/cv">View my CV</a>
+    </div>
+  </div>
+</BaseLayout>

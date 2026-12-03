@@ -3,34 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: Trigger architecture cleanup — Raouf Ben Hassine</title>
-<meta name="description" content="Consolidating 60 Apex triggers across 35 objects into one deterministic entry point per object.">
+<title>Salesforce trigger architecture modernization | Raouf Ben Hassine</title>
+<meta name="description" content="Consolidating 60 Apex triggers across 35 objects into one deterministic trigger per object, reducing regression risk and governor-limit errors.">
+<link rel="canonical" href="https://rbenhassine.com/case-study-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raouf Ben Hassine">
+<meta property="og:title" content="Salesforce trigger architecture modernization">
+<meta property="og:description" content="Consolidating 60 Apex triggers across 35 objects into one deterministic trigger per object.">
+<meta property="og:url" content="https://rbenhassine.com/case-study-1.html">
+<meta property="og:image" content="https://rbenhassine.com/me.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html">Raouf Ben Hassine</a>
+    <a class="brand" href="/">Raouf Ben Hassine</a>
     <div class="header-right">
-      <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html#work">Work</a>
-        <a href="index.html#stack">Stack</a>
-        <a href="cv.html">CV</a>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="/services">Services</a>
+        <a href="/work" class="active" aria-current="page">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
       </nav>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">Light</button>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav" aria-haspopup="true">☰</button>
     </div>
   </div>
 </header>
 
+<main id="main">
 <article class="container">
   <p class="eyebrow">Case study</p>
-  <h1>Trigger architecture cleanup for a Salesforce org</h1>
+  <h1>Making a 60-trigger Salesforce org safe to change again.</h1>
   <p class="meta">
     <span><strong>Client:</strong> a mid-sized US education company (anonymized)</span>
     <span><strong>Role:</strong> Salesforce developer</span>
@@ -43,31 +57,70 @@
     <span class="tag">Service Cloud</span>
   </p>
 
-  <h2>Problem</h2>
-  <p>Multiple objects had more than one active Apex trigger. Execution order was undefined, logic was duplicated across handlers, and the org carried unnecessary governor-limit and recursion risk. Every new change raised regression risk and made onboarding slow.</p>
+  <h2>The business problem</h2>
+  <p>Every change to the org carried hidden regression risk. Multiple objects had more than one active Apex trigger, execution order was undefined, and the same business logic was duplicated across handlers. Onboarding new work was slow, and bulk operations risked hitting governor limits.</p>
 
-  <h2>What I did</h2>
+  <h2>Context and constraints</h2>
+  <p>The org had grown over several years and accumulated 60 active triggers across 35 objects. The work had to be carried out in a live production org without disrupting day-to-day operations, and legacy behavior had to be preserved while the architecture was cleaned up.</p>
+
+  <h2>My responsibilities</h2>
   <ul>
-    <li>Audited every trigger and mapped the existing logic and dependencies.</li>
-    <li>Consolidated to a single trigger per object, per Salesforce best practice.</li>
-    <li>Adopted the <code>sfdc-trigger-framework</code> to standardize handler dispatch.</li>
-    <li>Moved logic into handler classes with clear before/after stages.</li>
-    <li>Established conventions so future triggers follow one pattern.</li>
+    <li>Audited every trigger and mapped the existing logic, dependencies and execution order assumptions.</li>
+    <li>Consolidated each object to a single trigger, following Salesforce best practice.</li>
+    <li>Standardized handler dispatch on the <code>sfdc-trigger-framework</code>.</li>
+    <li>Moved business logic into handler and service classes with explicit before/after stages.</li>
+    <li>Documented the pattern so future automation follows one convention.</li>
   </ul>
 
-  <h2>Result</h2>
+  <h2>Technical approach</h2>
+  <p>The standard solution is one trigger per object that does no direct work, delegating execution to a handler class. This gives deterministic ordering and a single place to manage recursion and bypasses.</p>
+  <p>Deactivating old triggers and deploying the new consolidated handler had to happen in the same changeset so no business logic was lost between releases.</p>
+
+  <h2>Outcome</h2>
   <ul>
-    <li>35 objects consolidated from 60 triggers down to 35, giving one deterministic entry point per object.</li>
-    <li>Eliminated the undefined-order and duplicate-logic problems.</li>
-    <li>Reduced CPU time, fewer governor-limit errors, faster deployments, and code-based automations that are easier to understand.</li>
-    <li>New development follows one documented pattern, reducing regression risk.</li>
+    <li>Consolidated <strong>60 triggers down to 35</strong>, one deterministic entry point per object across 35 objects.</li>
+    <li>Eliminated undefined execution order and duplicated logic.</li>
+    <li>Reduced CPU time and governor-limit errors, with faster deployments and automation that is easier to reason about.</li>
+    <li>New development now follows one documented pattern, reducing regression risk.</li>
   </ul>
 
-  <a class="back" href="index.html#work">&larr; Back to work</a>
+  <h2>Technologies</h2>
+  <p>Apex, Salesforce triggers, <code>sfdc-trigger-framework</code>, Service Cloud.</p>
+  <p>Related writing: <a href="/blog/apex-trigger-framework-consolidation">Consolidating multiple Apex triggers into a single handler framework</a>.</p>
+  <p>Related service: <a href="/services#audit">Salesforce Technical Audit</a>.</p>
+
+  <div class="cs-cta">
+    <h2>Is your Apex getting risky to change?</h2>
+    <p>If multiple triggers per object or unclear execution order are slowing you down, I can assess the org and propose a path to a safer architecture.</p>
+    <a class="btn btn-primary" href="/contact">Discuss a similar project</a>
+  </div>
+
+  <a class="back" href="/work">&larr; Back to all case studies</a>
 </article>
+</main>
 
 <footer class="site-footer">
-  <div class="container">© 2026 Raouf Ben Hassine · <a href="mailto:raouf.ben.hassine.89@gmail.com">raouf.ben.hassine.89@gmail.com</a></div>
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <p class="footer-brand">Raouf Ben Hassine</p>
+        <p>Independent Software Engineering Consultant: backend engineering and systems integration.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="/cv">CV</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Raouf Ben Hassine &middot; Tunisia (GMT+1)</span>
+      <span><a href="mailto:raouf.benhassine@proton.me">raouf.benhassine@proton.me</a></span>
+    </div>
+  </div>
 </footer>
 
 </body>

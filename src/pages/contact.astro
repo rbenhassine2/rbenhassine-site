@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const email = 'raouf.benhassine@proton.me';
+const subject = 'Project inquiry';
+const body = [
+  'Hi Raouf,',
+  '',
+  'What system or problem: ',
+  'What I am trying to accomplish: ',
+  'Timeline: ',
+  'Budget (optional): ',
+].join('\n');
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const prompts = [
+  { label: 'The system and the problem', detail: 'What system is involved, and what is going wrong or missing?' },
+  { label: 'What you are trying to accomplish', detail: 'The outcome you want, in your own words.' },
+  { label: 'Timeline', detail: 'When you need it, or how urgent the situation is.' },
+  { label: 'Budget (optional)', detail: 'A range if you have one. It helps me propose the right engagement.' },
+];
+---
+
+<BaseLayout
+  title="Contact | Raouf Ben Hassine"
+  description="Tell me about your integration, backend or automation challenge. Email raouf.benhassine@proton.me or use the prompts below."
+  currentPath="/contact"
+>
+  <section class="page-hero container">
+    <p class="eyebrow">Contact</p>
+    <h1>Tell me what you are trying to accomplish.</h1>
+    <p class="lede">
+      The quickest way to start is a short email. A few sentences about the problem is enough. I will reply with how I would approach it and whether I am the right fit.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href={mailto}>Email me: {email}</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/rbenhassine/" target="_blank" rel="noreferrer">Message me on LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>What to include</h2>
+      <p>You do not need to write a spec. These four things are enough to get started.</p>
+    </div>
+    <div class="cards">
+      {prompts.map((p) => (
+        <div class="card">
+          <h3>{p.label}</h3>
+          <p>{p.detail}</p>
+        </div>
+      ))}
+    </div>
+    <p style="margin-top: 22px; font-size: 0.95rem;">
+      You will not be asked for sensitive data up front. No credentials, customer records or proprietary code in the first message. If we need access to your system to proceed, we will arrange that securely after a conversation.
+    </p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>What happens next</h2>
+    </div>
+    <ol class="process">
+      <li><strong>I reply</strong><span>Usually within one business day, with initial questions or a proposed next step.</span></li>
+      <li><strong>We talk</strong><span>A short call or email exchange to understand the problem and whether I can help.</span></li>
+      <li><strong>Scope</strong><span>For clear work, a fixed-scope proposal. For unclear systems, a short paid assessment first.</span></li>
+    </ol>
+    <p style="margin-top: 20px; font-size: 0.95rem;">
+      An introductory discussion is a conversation about your problem, not free engineering work.
+    </p>
+  </section>
+
+  <div class="cta-band">
+    <h2>Prefer email?</h2>
+    <p>Write directly to <a href={`mailto:${email}`}>{email}</a>, or use the button above for a pre-filled message.</p>
+  </div>
+</BaseLayout>

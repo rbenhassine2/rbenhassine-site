@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout reliability: decoupling from Salesforce triggers | Raouf Ben Hassine</title>
+<meta name="description" content="How slow Salesforce triggers caused checkout timeouts, and how decoupling the checkout path from synchronous CRM writes eliminated them.">
+<link rel="canonical" href="https://rbenhassine.com/case-study-checkout-reliability.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raouf Ben Hassine">
+<meta property="og:title" content="Checkout reliability: decoupling from Salesforce triggers">
+<meta property="og:description" content="Eliminating checkout timeouts by decoupling the checkout path from synchronous Salesforce writes.">
+<meta property="og:url" content="https://rbenhassine.com/case-study-checkout-reliability.html">
+<meta property="og:image" content="https://rbenhassine.com/me.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">Raouf Ben Hassine</a>
+    <div class="header-right">
+      <nav id="site-nav" aria-label="Primary">
+        <a href="/services">Services</a>
+        <a href="/work" class="active" aria-current="page">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">Light</button>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav" aria-haspopup="true">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article class="container">
+  <p class="eyebrow">Case study</p>
+  <h1>Fixing a checkout that timed out on its own CRM.</h1>
+  <p class="meta">
+    <span><strong>Client:</strong> a mid-sized US education company (anonymized)</span>
+    <span><strong>Role:</strong> Salesforce + Python developer</span>
+    <span><strong>Duration:</strong> part of a 53-week integration program</span>
+  </p>
+  <p class="tags">
+    <span class="tag">Apex</span>
+    <span class="tag">Django/DRF</span>
+    <span class="tag">PostgreSQL</span>
+    <span class="tag">Performance</span>
+  </p>
+
+  <h2>The business problem</h2>
+  <p>The checkout portal was timing out, and at its worst it almost blocked the checkout experience entirely. The root cause was not the web server or the payment gateway. It was synchronous coupling to slow Salesforce triggers.</p>
+
+  <h2>Context and constraints</h2>
+  <p>When a customer submitted an order, the front end made synchronous HTTP calls that waited for Salesforce record updates to finish, including the cascade of Apex trigger logic on those records. Any lock contention or queue delay in Salesforce stalled the customer&rsquo;s request until the browser gave up.</p>
+
+  <h2>My responsibilities</h2>
+  <ul>
+    <li>Traced the timeouts to Salesforce triggers running on the synchronous checkout path.</li>
+    <li>Split the front-end HTTP calls into smaller steps through the Django/DRF backends.</li>
+    <li>Decoupled the checkout path from CRM writes so the customer is not blocked on Salesforce.</li>
+  </ul>
+
+  <h2>Technical approach</h2>
+  <p>The immediate fix reduced the work done on the synchronous path. The architectural fix removed Salesforce callouts from the critical request altogether: the customer only needs to know their payment succeeded and their order was recorded locally, while the CRM sync happens in the background.</p>
+  <p>The pattern is a transactional outbox. The order record and a pending sync event are written atomically in the same database transaction, then a background worker sends the event to Salesforce and marks it synced. If Salesforce is down or slow, checkout still completes and the worker catches up later.</p>
+
+  <h2>Outcome</h2>
+  <ul>
+    <li>The checkout timeout errors were eliminated.</li>
+    <li>Checkout now responds as soon as the payment is captured and the order is recorded locally, independent of Salesforce availability.</li>
+  </ul>
+  <p>A full write-up of the pattern is available here: <a href="/blog/decoupling-salesforce-triggers-checkout-timeouts">Eliminating checkout timeouts: decoupling frontends from Salesforce triggers</a>.</p>
+
+  <h2>Technologies</h2>
+  <p>Apex, Django/DRF, PostgreSQL, FastAPI.</p>
+  <p>Related service: <a href="/services#integration-rescue">Integration Rescue Sprint</a> &middot; <a href="/services#integration">Integration Health Check</a>.</p>
+
+  <div class="cs-cta">
+    <h2>Is a slow integration hurting your customers?</h2>
+    <p>If synchronous coupling to a CRM or ERP is causing timeouts, I can trace the failure and propose a fix that keeps the customer on the fast path.</p>
+    <a class="btn btn-primary" href="/contact">Discuss a similar project</a>
+  </div>
+
+  <a class="back" href="/work">&larr; Back to all case studies</a>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <p class="footer-brand">Raouf Ben Hassine</p>
+        <p>Independent Software Engineering Consultant: backend engineering and systems integration.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="/cv">CV</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Raouf Ben Hassine &middot; Tunisia (GMT+1)</span>
+      <span><a href="mailto:raouf.benhassine@proton.me">raouf.benhassine@proton.me</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

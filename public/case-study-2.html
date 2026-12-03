@@ -3,34 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: Visualforce to Lightning Service Console — Raouf Ben Hassine</title>
-<meta name="description" content="Migrating a legacy Visualforce support solution to a customised Lightning Service Console.">
+<title>Customer support platform modernization | Raouf Ben Hassine</title>
+<meta name="description" content="Migrating a legacy Visualforce support solution to a customized Lightning Service Console without breaking existing support workflows.">
+<link rel="canonical" href="https://rbenhassine.com/case-study-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raouf Ben Hassine">
+<meta property="og:title" content="Customer support platform modernization">
+<meta property="og:description" content="Migrating a legacy Visualforce support solution to a customized Lightning Service Console.">
+<meta property="og:url" content="https://rbenhassine.com/case-study-2.html">
+<meta property="og:image" content="https://rbenhassine.com/me.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html">Raouf Ben Hassine</a>
+    <a class="brand" href="/">Raouf Ben Hassine</a>
     <div class="header-right">
-      <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html#work">Work</a>
-        <a href="index.html#stack">Stack</a>
-        <a href="cv.html">CV</a>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="/services">Services</a>
+        <a href="/work" class="active" aria-current="page">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
       </nav>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">Light</button>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav" aria-haspopup="true">☰</button>
     </div>
   </div>
 </header>
 
+<main id="main">
 <article class="container">
   <p class="eyebrow">Case study</p>
-  <h1>Visualforce to Lightning Service Console migration</h1>
+  <h1>Moving a support team off legacy Visualforce without disrupting them.</h1>
   <p class="meta">
     <span><strong>Client:</strong> a mid-sized US education company (anonymized)</span>
     <span><strong>Role:</strong> Salesforce developer</span>
@@ -43,29 +57,67 @@
     <span class="tag">Visualforce (legacy)</span>
   </p>
 
-  <h2>Problem</h2>
-  <p>Support ran on legacy Visualforce pages and JavaScript buttons that were not Lightning-ready. The team needed a modern, customized Lightning Service Console experience without breaking existing support workflows.</p>
+  <h2>The business problem</h2>
+  <p>Support ran on legacy Visualforce pages and JavaScript buttons that were not Lightning-ready. The team needed a modern Salesforce experience without breaking the workflows their agents already relied on.</p>
 
-  <h2>What I did</h2>
+  <h2>Context and constraints</h2>
+  <p>The migration had to preserve operational continuity: agents kept working in the org while pages, buttons and reports were rebuilt, and no support workflow could be dropped during the transition.</p>
+
+  <h2>My responsibilities</h2>
   <ul>
-    <li>Built Lightning pages with Lightning App Builder.</li>
+    <li>Built Lightning pages with Lightning App Builder for the support team.</li>
     <li>Replaced Visualforce JavaScript buttons with Lightning-compatible navigation components and actions.</li>
-    <li>Configured customized Lightning Service Console experiences (app, layouts, navigation, utilities) for support agents.</li>
-    <li>Rebuilt and relocated reporting so it worked in the console (custom and standard reports).</li>
+    <li>Configured customized Lightning Service Console experiences for support agents, covering the app, layouts, navigation and utilities.</li>
+    <li>Rebuilt and relocated reporting (custom and standard reports) so it worked inside the console.</li>
   </ul>
 
-  <h2>Result</h2>
+  <h2>Technical approach</h2>
+  <p>The work was delivered incrementally, keeping the legacy Visualforce surface available until the equivalent Lightning surface was ready, then switching agents over and removing the old dependency.</p>
+
+  <h2>Outcome</h2>
   <ul>
-    <li>Support agents moved onto Lightning Service Console.</li>
-    <li>Removed the Visualforce and JavaScript-button dependency.</li>
-    <li>Faster handling time, fewer case-handling errors, better visibility into support operations, and easier detection of mis-aligned case handling.</li>
+    <li>Support agents moved onto the Lightning Service Console.</li>
+    <li>The Visualforce and JavaScript-button dependency was removed.</li>
+    <li>Reporting was rebuilt to run inside the console, restoring visibility into support operations.</li>
   </ul>
+  <p>The outcome is stated in terms of delivered functionality: a completed platform migration with operational continuity, rather than specific productivity figures.</p>
 
-  <a class="back" href="index.html#work">&larr; Back to work</a>
+  <h2>Technologies</h2>
+  <p>Lightning Experience, Service Console, Lightning App Builder, Visualforce (legacy).</p>
+  <p>Related service: <a href="/services#audit">Salesforce Technical Audit</a>.</p>
+
+  <div class="cs-cta">
+    <h2>Planning a Salesforce modernization?</h2>
+    <p>If you are migrating away from legacy Visualforce or reorganizing your Service Cloud, I can help scope and deliver it without disrupting your team.</p>
+    <a class="btn btn-primary" href="/contact">Discuss a similar project</a>
+  </div>
+
+  <a class="back" href="/work">&larr; Back to all case studies</a>
 </article>
+</main>
 
 <footer class="site-footer">
-  <div class="container">© 2026 Raouf Ben Hassine · <a href="mailto:raouf.ben.hassine.89@gmail.com">raouf.ben.hassine.89@gmail.com</a></div>
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <p class="footer-brand">Raouf Ben Hassine</p>
+        <p>Independent Software Engineering Consultant: backend engineering and systems integration.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="/cv">CV</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Raouf Ben Hassine &middot; Tunisia (GMT+1)</span>
+      <span><a href="mailto:raouf.benhassine@proton.me">raouf.benhassine@proton.me</a></span>
+    </div>
+  </div>
 </footer>
 
 </body>

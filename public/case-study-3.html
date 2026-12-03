@@ -3,76 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: Integrations and performance — Raouf Ben Hassine</title>
-<meta name="description" content="ChargeOver and Postgres sync handlers, and eliminating checkout timeouts caused by slow Salesforce triggers.">
+<title>Salesforce ↔ Odoo synchronization | Raouf Ben Hassine</title>
+<meta name="description" content="A streaming, schema-tolerant sync engine replacing a rigid vendor pipeline, moving ~20,000 records per hour between Salesforce and Odoo.">
+<link rel="canonical" href="https://rbenhassine.com/case-study-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raouf Ben Hassine">
+<meta property="og:title" content="Salesforce ↔ Odoo synchronization">
+<meta property="og:description" content="A streaming, schema-tolerant sync engine moving ~20,000 records per hour between Salesforce and Odoo.">
+<meta property="og:url" content="https://rbenhassine.com/case-study-3.html">
+<meta property="og:image" content="https://rbenhassine.com/me.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html">Raouf Ben Hassine</a>
+    <a class="brand" href="/">Raouf Ben Hassine</a>
     <div class="header-right">
-      <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html#work">Work</a>
-        <a href="index.html#stack">Stack</a>
-        <a href="cv.html">CV</a>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="/services">Services</a>
+        <a href="/work" class="active" aria-current="page">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
       </nav>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">Light</button>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav" aria-haspopup="true">☰</button>
     </div>
   </div>
 </header>
 
+<main id="main">
 <article class="container">
   <p class="eyebrow">Case study</p>
-  <h1>Integrations and performance for a Salesforce ecosystem</h1>
+  <h1>Keeping Salesforce and Odoo in agreement, at ~20,000 records an hour.</h1>
   <p class="meta">
     <span><strong>Client:</strong> a mid-sized US education company (anonymized)</span>
     <span><strong>Role:</strong> Salesforce + Python developer</span>
     <span><strong>Duration:</strong> 53 weeks</span>
   </p>
   <p class="tags">
-    <span class="tag">Apex</span>
-    <span class="tag">REST/Bulk API</span>
-    <span class="tag">Webhooks</span>
-    <span class="tag">Starlette</span>
-    <span class="tag">Django/DRF</span>
-    <span class="tag">Postgres</span>
+    <span class="tag">Salesforce</span>
+    <span class="tag">Odoo</span>
+    <span class="tag">PostgreSQL</span>
+    <span class="tag">Python</span>
+    <span class="tag">Bulk API</span>
   </p>
 
-  <h2>Problem</h2>
-  <p>Three connected issues:</p>
-  <ol>
-    <li>A vendor integration between ChargeOver and Salesforce did not cover several required scenarios.</li>
-    <li>The checkout portal suffered timeout errors, traced to slow Salesforce triggers on synchronous HTTP calls from the front end.</li>
-    <li>The business needed to sync Salesforce data into Postgres without the rigid requirement that both schemas match.</li>
-  </ol>
+  <h2>The business problem</h2>
+  <p>After the company migrated its Salesforce sales pipeline to Odoo 17 (later Odoo 19), the two systems had to stay in sync, and the existing vendor pipeline was too rigid for the differences between the two data models and the volume of records involved.</p>
 
-  <h2>What I did</h2>
+  <h2>Context and constraints</h2>
+  <p>The sync had to run continuously against large object sets, tolerate schema differences between Salesforce and Odoo, survive Salesforce administrators adding custom fields, and resolve relationships between objects (accounts, contacts, opportunities) without ordering failures.</p>
+
+  <h2>My responsibilities</h2>
   <ul>
-    <li>Built a ChargeOver-to-Salesforce sync handler using ChargeOver webhooks, Starlette, and Postgres, covering the scenarios the vendor integration missed.</li>
-    <li>Built a generic Salesforce-to-Postgres sync that tolerates non-equivalent schemas.</li>
-    <li>Helped build in-house Python Django/DRF backends for specialized apps (student portal and checkout portal).</li>
-    <li>Fixed checkout timeouts by splitting the front-end HTTP calls into much smaller steps through the DRF backends.</li>
+    <li>Built the Salesforce-to-Odoo/PostgreSQL synchronization engine that replaced the rigid vendor pipeline.</li>
+    <li>Made ingestion schema-independent so the sync keeps running when the Salesforce schema changes.</li>
+    <li>Handled cross-system foreign keys and safe concurrent execution.</li>
   </ul>
 
-  <h2>Result</h2>
-  <ul>
-    <li>Timeout errors eliminated on the checkout portal. They had almost blocked the checkout experience entirely before that.</li>
-    <li>New ChargeOver scenarios supported without changing vendors.</li>
-    <li>Reliable Salesforce-to-Postgres sync with flexible schema mapping — roughly 20,000 records synced incrementally every hour.</li>
-  </ul>
+  <h2>Technical approach</h2>
+  <p>The ingestion pipeline streams Salesforce Bulk API 2.0 query results straight into PostgreSQL rather than buffering rows in Python. A small helper reads only the CSV header line before passing the byte stream directly to <code>asyncpg</code>&rsquo;s <code>COPY</code> engine, keeping worker memory flat regardless of result-set size.</p>
+  <p>Instead of hardcoded column lists, the engine computes the intersection of staging and destination columns from <code>information_schema</code> at runtime, so a new Salesforce custom field does not stall the pipeline. Picklist values are mapped in-database using JSONB lookups, avoiding row-by-row Python processing.</p>
+  <p>Relational integrity is handled with a two-pass pattern: records are inserted first with foreign keys left null, identities are registered in a lookup index, then foreign keys are resolved with a single indexed <code>UPDATE &hellip; FROM</code> join. PostgreSQL advisory locks coordinate concurrent runs, and the sync watermark is captured before the run starts so no records are missed while a run is in flight.</p>
 
-  <a class="back" href="index.html#work">&larr; Back to work</a>
+  <h2>Outcome</h2>
+  <ul>
+    <li>A reliable, schema-tolerant Salesforce-to-Odoo/PostgreSQL sync, synchronizing <strong>roughly 20,000 records per hour</strong> incrementally.</li>
+    <li>Custom field changes no longer stall the pipeline.</li>
+    <li>Circular relationships and concurrent runs are handled safely.</li>
+  </ul>
+  <p>The architecture is documented in detail across a three-part series: <a href="/blog/salesforce-sync-engine-part-1-streaming">streaming ingestion</a>, <a href="/blog/salesforce-sync-engine-part-2-schema-transforms">schema drift and transforms</a>, and <a href="/blog/salesforce-sync-engine-part-3-foreign-keys-resilience">foreign keys and distributed locks</a>.</p>
+
+  <h2>Technologies</h2>
+  <p>Salesforce Bulk API 2.0, Python, PostgreSQL, Odoo, <code>asyncpg</code>, <code>httpx</code>.</p>
+  <p>Related service: <a href="/services#backend">Backend Engineering Sprint</a> &middot; <a href="/services#integration">Integration Health Check</a>.</p>
+
+  <div class="cs-cta">
+    <h2>Need two systems to agree on the truth?</h2>
+    <p>If you are fighting a rigid sync pipeline (schema drift, ordering issues or volume limits), I can assess it and propose a reliable replacement.</p>
+    <a class="btn btn-primary" href="/contact">Discuss a similar project</a>
+  </div>
+
+  <a class="back" href="/work">&larr; Back to all case studies</a>
 </article>
+</main>
 
 <footer class="site-footer">
-  <div class="container">© 2026 Raouf Ben Hassine · <a href="mailto:raouf.ben.hassine.89@gmail.com">raouf.ben.hassine.89@gmail.com</a></div>
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <p class="footer-brand">Raouf Ben Hassine</p>
+        <p>Independent Software Engineering Consultant: backend engineering and systems integration.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="/cv">CV</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Raouf Ben Hassine &middot; Tunisia (GMT+1)</span>
+      <span><a href="mailto:raouf.benhassine@proton.me">raouf.benhassine@proton.me</a></span>
+    </div>
+  </div>
 </footer>
 
 </body>

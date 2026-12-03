@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const studies = [
+  {
+    href: '/case-study-3.html',
+    title: 'Salesforce ↔ Odoo synchronization',
+    context: 'Replaced a rigid vendor pipeline with a streaming, schema-tolerant sync engine for a US education company.',
+    result: '~20,000 records synchronized per hour, with cross-system foreign keys and safe concurrent runs.',
+    tags: ['Salesforce', 'Odoo', 'Postgres', 'Python'],
+  },
+  {
+    href: '/case-study-checkout-reliability.html',
+    title: 'Checkout reliability',
+    context: 'A checkout portal timed out because synchronous calls waited on slow Salesforce triggers.',
+    result: 'Timeouts eliminated by decoupling the checkout path from CRM writes.',
+    tags: ['Apex', 'Django/DRF', 'Postgres'],
+  },
+  {
+    href: '/case-study-1.html',
+    title: 'Salesforce trigger architecture',
+    context: 'An org carried 60 active Apex triggers with undefined execution order and duplicated logic.',
+    result: 'Consolidated to one deterministic trigger per object across 35 objects.',
+    tags: ['Apex', 'Triggers', 'Service Cloud'],
+  },
+  {
+    href: '/case-study-2.html',
+    title: 'Support platform modernization',
+    context: 'Support ran on legacy Visualforce pages and JavaScript buttons that were not Lightning-ready.',
+    result: 'Agents moved to a customized Lightning Service Console without breaking workflows.',
+    tags: ['Lightning', 'Service Console', 'Salesforce'],
+  },
+];
+---
+
+<BaseLayout
+  title="Work | Raouf Ben Hassine"
+  description="Selected case studies: Salesforce-to-Odoo synchronization, checkout reliability, trigger architecture and support platform modernization."
+  currentPath="/work"
+>
+  <section class="page-hero container">
+    <p class="eyebrow">Work</p>
+    <h1>Selected case studies.</h1>
+    <p class="lede">
+      Each project is written with the business problem first, then the technical approach and the verified outcome. Details are anonymized where the client is not public.
+    </p>
+  </section>
+
+  <section class="container section" style="padding-top: 8px;">
+    <div class="work">
+      {studies.map((s) => (
+        <a class="work-item" href={s.href}>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.context}</p>
+            <p class="result">{s.result}</p>
+            <p>{s.tags.map((t) => <span class="tag">{t}</span>)}</p>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Facing a similar problem?</h2>
+    <p>If one of these matches what you are dealing with, tell me about it. I will explain how I would approach it.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact">Discuss a similar project</a>
+    </div>
+  </div>
+</BaseLayout>

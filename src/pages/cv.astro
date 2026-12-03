@@ -2,11 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="CV | Raouf Ben Hassine" description="CV of Raouf Ben Hassine, Salesforce & Python developer." currentPath="/cv">
+<BaseLayout
+  title="CV | Raouf Ben Hassine"
+  description="Curriculum vitae of Raouf Ben Hassine, independent software engineering consultant specializing in backend engineering and systems integration."
+  currentPath="/cv"
+>
   <article class="container">
     <h1>Raouf Ben Hassine</h1>
     <p class="meta">
-      <span>Salesforce &amp; Python Developer | Apex, Integrations &amp; Backend</span>
+      <span>Independent Software Engineering Consultant | Backend Engineering &amp; Systems Integration</span>
       <span>Tunisia (GMT+1) &middot; Remote</span>
     </p>
 
@@ -14,11 +18,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="mailto:raouf.benhassine@proton.me">Email</a> ·
       <a href="https://www.linkedin.com/in/rbenhassine/" target="_blank" rel="noreferrer">LinkedIn</a> ·
       <a href="https://github.com/rbenhassine2" target="_blank" rel="noreferrer">GitHub</a> ·
-      <a href="/">Portfolio</a>
+      <a href="/work">Portfolio</a>
     </p>
 
     <h2>Summary</h2>
-    <p>Developer working across Salesforce and Python, end to end. I have 6 years building and refactoring Salesforce Service Cloud orgs and integrating them with external systems using Apex, REST/Bulk APIs, webhooks, and Python backends (Django/DRF, Starlette, FastAPI, Postgres). Because I own both the Apex and the backend, the integration is never handed off.</p>
+    <p>Independent software engineering consultant working across Salesforce and Python, end to end. I have 6 years (since 2020) building and refactoring Salesforce Service Cloud orgs and integrating them with external systems using Apex, REST/Bulk APIs, webhooks, and Python backends (Django/DRF, Starlette, FastAPI, Postgres). Because I own both the Apex and the backend, the integration is never handed off.</p>
 
     <h2>Core skills</h2>
     <ul>
@@ -44,9 +48,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>Projects</h2>
     <ul>
+      <li><a href="/case-study-3.html">Salesforce &harr; Odoo synchronization</a></li>
+      <li><a href="/case-study-checkout-reliability.html">Checkout reliability</a></li>
       <li><a href="/case-study-1.html">Trigger architecture cleanup</a></li>
       <li><a href="/case-study-2.html">Visualforce to Lightning Service Console migration</a></li>
-      <li><a href="/case-study-3.html">Integrations and performance</a></li>
     </ul>
 
     <h2>Education</h2>
@@ -56,9 +61,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li><strong>Faculty of Sciences of Tunis</strong>: Bachelor's degree, Information Technology (2007–2011)</li>
     </ul>
 
+    <h2>Certifications</h2>
+    <p>Not pursuing Salesforce Platform Developer I at present; available if a client requires it.</p>
+
     <h2>Languages</h2>
     <p>Arabic Native, French Fluent, English Fluent.</p>
 
-    <a class="back" href="/">&larr; Back to home</a>
+    <a class="back" href="/about">&larr; Back to about</a>
   </article>
 </BaseLayout>

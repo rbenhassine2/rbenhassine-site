@@ -10,10 +10,10 @@ const posts = (await getCollection('blog'))
 const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort();
 ---
 
-<BaseLayout title="Engineering Notes | Raouf Ben Hassine" description="Articles on Salesforce, Odoo, Python integrations, and distributed systems." currentPath="/blog">
+<BaseLayout title="Insights | Raouf Ben Hassine" description="Articles on Salesforce, Odoo, Python integrations, and distributed systems." currentPath="/blog">
   <div class="container section">
-    <p class="eyebrow">Writing</p>
-    <h1>Engineering Notes &amp; System Case Studies</h1>
+    <p class="eyebrow">Insights</p>
+    <h1>Engineering notes &amp; system case studies</h1>
     <p class="lede">
       Practical write-ups on building reliable sync pipelines, avoiding governor limits, and making decoupled systems agree on the truth.
     </p>

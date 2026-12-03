@@ -1,123 +1,190 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog'))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+const services = [
+  {
+    title: 'Systems integration',
+    body: 'Reliable connections between Salesforce, Odoo, payment and billing platforms, and custom backends, built to tolerate retries, schema drift and partial failures.',
+    href: '/services#integration',
+  },
+  {
+    title: 'Backend engineering',
+    body: 'Maintainable Python services and APIs with Postgres: FastAPI, Django, async pipelines, and clean test coverage.',
+    href: '/services#backend',
+  },
+  {
+    title: 'Data engineering',
+    body: 'High-throughput, schema-tolerant synchronization between source systems and your database, without buffering everything in memory.',
+    href: '/case-study-3.html',
+  },
+  {
+    title: 'Business automation',
+    body: 'Webhooks, task routing and workflow automation that remove manual, error-prone steps from day-to-day operations.',
+    href: '/services#integration',
+  },
+  {
+    title: 'Technical troubleshooting',
+    body: 'Structured diagnosis of slow, flaky or broken integrations and Apex code: root-cause hypotheses, then fixes.',
+    href: '/services#audit',
+  },
+];
+
+const featuredWork = [
+  {
+    title: 'Salesforce ↔ Odoo synchronization',
+    context: 'Replaced a rigid vendor pipeline with a streaming, schema-tolerant sync engine for a US education company.',
+    result: '~20,000 records synchronized per hour, with cross-system foreign keys and safe concurrent runs.',
+    stack: 'Salesforce Bulk API · Python · Postgres · Odoo',
+    href: '/case-study-3.html',
+  },
+  {
+    title: 'Checkout reliability',
+    context: 'A checkout portal timed out because synchronous HTTP calls waited on slow Salesforce triggers.',
+    result: 'Timeouts eliminated by decoupling the checkout path from CRM writes.',
+    stack: 'Apex · Django/DRF · Postgres',
+    href: '/case-study-checkout-reliability.html',
+  },
+  {
+    title: 'Salesforce trigger architecture',
+    context: 'An org carried 60 active Apex triggers with undefined execution order and duplicate logic.',
+    result: 'Consolidated to one deterministic trigger per object across 35 objects.',
+    stack: 'Apex · sfdc-trigger-framework · Service Cloud',
+    href: '/case-study-1.html',
+  },
+];
+
+const steps = [
+  { title: 'Introductory discussion', body: 'A short call or email to understand what you are trying to accomplish and whether I can help.' },
+  { title: 'Scoping', body: 'For well-defined work I provide a fixed-scope proposal. For unclear or complex systems, a paid assessment clarifies the problem first.' },
+  { title: 'Proposal', body: 'A written plan of work, deliverables and a fixed price agreed before implementation starts.' },
+  { title: 'Implementation', body: 'I build in your repositories with review, tests and documentation, and keep you updated along the way.' },
+  { title: 'Handover', body: 'Working code, documentation and a clear explanation of what changed and how to operate it.' },
+];
 ---
 
-<BaseLayout title="Raouf Ben Hassine | Salesforce & Python Developer" currentPath="/">
+<BaseLayout
+  title="Raouf Ben Hassine | Independent Software Engineering Consultant"
+  description="Independent software engineering consultant for backend systems and integrations: Python, PostgreSQL, Salesforce and Odoo. Remote from Tunisia (GMT+1)."
+  currentPath="/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Raouf Ben Hassine',
+    jobTitle: 'Independent Software Engineering Consultant',
+    url: 'https://rbenhassine.com',
+    email: 'mailto:raouf.benhassine@proton.me',
+    knowsAbout: ['Python', 'PostgreSQL', 'Salesforce', 'Odoo', 'Backend Engineering', 'Systems Integration'],
+    sameAs: [
+      'https://www.linkedin.com/in/rbenhassine/',
+      'https://github.com/rbenhassine2',
+    ],
+  })} />
+
   <section class="hero container">
-    <div class="hero-copy">
-      <img class="headshot" src="/me.png" alt="Portrait of Raouf Ben Hassine" width="128" height="128">
-      <p class="eyebrow">Salesforce &amp; Python developer</p>
-      <h1>Raouf Ben Hassine</h1>
-      <p class="lede">I build and integrate systems end to end: Apex, Lightning and Service Cloud on one side; Django, FastAPI and Postgres on the other. Because I own both halves, the integration is never someone else's problem.</p>
-      <p class="meta-line">Remote &middot; Tunisia (GMT+1) &middot; full EU-hours overlap</p>
-      <p class="links">
-        <a href="mailto:raouf.benhassine@proton.me">Email</a>
-        <a href="https://www.linkedin.com/in/rbenhassine/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/rbenhassine2" target="_blank" rel="noreferrer">GitHub</a>
-      </p>
-    </div>
-    <div class="stats" aria-label="Highlights">
-      <div class="stat"><span class="num">6y</span><span class="label">Salesforce &amp; Python development</span></div>
-      <div class="stat"><span class="num">2y</span><span class="label">API integrations</span></div>
-      <div class="stat"><span class="num">60&rarr;35</span><span class="label">triggers consolidated</span></div>
-      <div class="stat"><span class="num">20k</span><span class="label">records synced / hour</span></div>
+    <p class="eyebrow">Independent Software Engineering Consultant</p>
+    <h1>I build, connect and improve business-critical software systems.</h1>
+    <p class="lede">I help businesses and engineering teams solve complex integration challenges, automate operations, improve application reliability and build maintainable backend systems.</p>
+    <p class="meta-line">Available for remote consulting, fixed-scope projects and agency partnerships.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact">Discuss your project</a>
+      <a class="btn btn-secondary" href="/work">View selected work</a>
     </div>
   </section>
 
-  <section id="about" class="container section">
-    <h2><span class="num">01</span> About</h2>
-    <p>For the last six years I've built and refactored Salesforce Service Cloud orgs (trigger architecture, Lightning migrations, reporting), and for two of those I've wired them to external systems with Python backends and REST/Bulk APIs.</p>
-    <p>I take on Salesforce refactors, Lightning migrations, integrations and Python backend work. I work in English, French and Arabic.</p>
+  <div class="container">
+    <div class="evidence" aria-label="Evidence">
+      <div class="evidence-item">
+        <span class="num">6 years</span>
+        <span class="label">professional experience building and integrating Salesforce and Python systems.</span>
+      </div>
+      <div class="evidence-item">
+        <span class="num">20,000 / hour</span>
+        <span class="label">records synchronized per hour by a Salesforce-to-Postgres incremental sync engine.</span>
+      </div>
+      <div class="evidence-item">
+        <span class="num">60 → 35</span>
+        <span class="label">Salesforce triggers consolidated into one deterministic entry point across 35 objects.</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" class="container section">
+    <div class="section-head">
+      <h2>How I can help</h2>
+      <p>Most engagements fall into one of these areas. Each leads to a concrete deliverable, not just advice.</p>
+    </div>
+    <div class="cards">
+      {services.map((s) => (
+        <div class="card">
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          <a class="card-link" href={s.href}>Learn more &rarr;</a>
+        </div>
+      ))}
+    </div>
+    <p style="margin-top: 24px;">
+      Working with a software agency or an ERP partner? See how I support delivery teams on the <a href="/for-agencies">For agencies</a> page.
+    </p>
   </section>
 
   <section id="work" class="container section">
-    <h2><span class="num">02</span> Work</h2>
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <p>A few recent projects, written with the business problem first.</p>
+    </div>
     <div class="work">
-      <a class="work-item" href="/case-study-1.html">
-        <div>
-          <h3>Trigger architecture cleanup</h3>
-          <p>Consolidated 60 triggers across 35 objects into one deterministic entry point per object.</p>
-        </div>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="work-item" href="/case-study-2.html">
-        <div>
-          <h3>Visualforce to Lightning Service Console</h3>
-          <p>Migrated a legacy support solution from Visualforce and JavaScript buttons to a customised Lightning Service Console.</p>
-        </div>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="work-item" href="/case-study-3.html">
-        <div>
-          <h3>Integrations and performance</h3>
-          <p>Built ChargeOver and Postgres sync handlers and eliminated checkout timeouts caused by slow Salesforce triggers.</p>
-        </div>
-        <span class="arrow">&rarr;</span>
-      </a>
+      {featuredWork.map((w) => (
+        <a class="work-item" href={w.href}>
+          <div>
+            <h3>{w.title}</h3>
+            <p>{w.context}</p>
+            <p class="result">{w.result}</p>
+            <p><span class="tag">{w.stack}</span></p>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </a>
+      ))}
     </div>
+    <p style="margin-top: 24px;"><a href="/work">View all case studies &rarr;</a></p>
   </section>
 
-  {posts.length > 0 && (
-    <section id="writing" class="container section">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem;">
-        <h2><span class="num">03</span> Writing</h2>
-        <a href="/blog" style="font-size: 0.9rem;">View all posts &rarr;</a>
-      </div>
-      <div class="work">
-        {posts.map((post) => (
-          <a class="work-item" href={`/blog/${post.slug}`}>
-            <div>
-              <h3>{post.data.title}</h3>
-              <p>{post.data.description}</p>
-            </div>
-            <span class="arrow">&rarr;</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section id="stack" class="container section">
-    <h2><span class="num">{posts.length > 0 ? "04" : "03"}</span> Stack</h2>
-    <div class="stack">
-      <div class="stack-col sf">
-        <h3><span class="dot"></span>Salesforce</h3>
-        <ul>
-          <li>Apex &amp; triggers</li>
-          <li>Service Cloud &amp; Lightning Experience</li>
-          <li>Visualforce &rarr; Lightning migrations</li>
-          <li>REST &amp; Bulk APIs</li>
-        </ul>
-      </div>
-      <div class="stack-col py">
-        <h3><span class="dot"></span>Python &amp; backend</h3>
-        <ul>
-          <li>Django &amp; Django REST Framework</li>
-          <li>Starlette &amp; FastAPI</li>
-          <li>Postgres, webhooks, sync handlers</li>
-          <li>Docker, GitHub Actions, Linux</li>
-        </ul>
-      </div>
-      <div class="stack-col odoo">
-        <h3><span class="dot"></span>Odoo</h3>
-        <ul>
-          <li>Custom module development (Odoo 17 / 19)</li>
-          <li>Salesforce &harr; Odoo sync</li>
-          <li>Migration &amp; data pipeline sync</li>
-        </ul>
-      </div>
+  <section id="process" class="container section">
+    <div class="section-head">
+      <h2>Working together</h2>
+      <p>A clear, low-commitment path from first conversation to handover.</p>
     </div>
+    <ol class="process">
+      {steps.map((s) => (
+        <li>
+          <strong>{s.title}</strong>
+          <span>{s.body}</span>
+        </li>
+      ))}
+    </ol>
+    <p style="margin-top: 20px; font-size: 0.95rem;">
+      An introductory discussion is a conversation about your problem, not free engineering work. If I need to look at your code or data in detail before I can scope the work, that happens as a short paid assessment.
+    </p>
   </section>
 
-  <section id="contact" class="container section">
-    <h2><span class="num">{posts.length > 0 ? "05" : "04"}</span> Contact</h2>
-    <p>Tell me the problem and I'll tell you how I'd approach it.</p>
-    <p class="links"><a href="mailto:raouf.benhassine@proton.me">raouf.benhassine@proton.me</a></p>
+  <section id="about" class="container section">
+    <div class="section-head">
+      <h2>About me</h2>
+    </div>
+    <p>
+      I am an independent software engineering consultant working from Tunisia (GMT+1) with full overlap of European working hours. For six years I have built, refactored and integrated business systems, working across Salesforce (Apex, Service Cloud, Lightning), Python backends (Django, FastAPI), PostgreSQL, and Odoo.
+    </p>
+    <p>
+      I work in English, French and Arabic, and I take on fixed-scope projects, short-term engineering support and paid diagnostics. <a href="/about">More about how I work</a> &middot; <a href="/cv">View my CV</a>.
+    </p>
   </section>
+
+  <div class="cta-band">
+    <h2>Have an integration, backend or automation challenge?</h2>
+    <p>Tell me what you are trying to accomplish. I will tell you how I would approach it, and whether I am the right fit.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact">Get in touch</a>
+      <a class="btn btn-secondary" href="/services">See services</a>
+    </div>
+  </div>
 </BaseLayout>

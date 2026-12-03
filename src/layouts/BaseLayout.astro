@@ -3,13 +3,32 @@ interface Props {
   title?: string;
   description?: string;
   currentPath?: string;
+  canonicalPath?: string;
+  ogType?: string;
+  ogImage?: string;
 }
 
 const {
-  title = "Raouf Ben Hassine | Salesforce & Python Developer",
-  description = "Salesforce and Python developer: Apex, Lightning, Service Cloud, REST/Bulk integrations, and Django/FastAPI + Postgres backends. Remote from Tunisia (GMT+1).",
+  title = "Raouf Ben Hassine | Independent Software Engineering Consultant",
+  description = "Independent software engineering consultant for backend systems and integrations: Python, PostgreSQL, Salesforce and Odoo. Remote from Tunisia (GMT+1).",
   currentPath = "",
+  canonicalPath,
+  ogType = "website",
+  ogImage = "/me.png",
 } = Astro.props;
+
+const SITE = "https://rbenhassine.com";
+const path = canonicalPath ?? Astro.url.pathname;
+const canonical = new URL(path, SITE).href;
+
+const nav = [
+  { href: "/services", label: "Services", key: "/services" },
+  { href: "/work", label: "Work", key: "/work" },
+  { href: "/for-agencies", label: "For agencies", key: "/for-agencies" },
+  { href: "/about", label: "About", key: "/about" },
+  { href: "/blog", label: "Insights", key: "/blog" },
+  { href: "/contact", label: "Contact", key: "/contact" },
+];
 ---
 
 <!doctype html>
@@ -19,6 +38,14 @@ const {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content={ogType}>
+  <meta property="og:site_name" content="Raouf Ben Hassine">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={new URL(ogImage, SITE).href}>
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,28 +54,55 @@ const {
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="container">
     <a class="brand" href="/">Raouf Ben Hassine</a>
     <div class="header-right">
-      <nav>
-        <a href="/#about">About</a>
-        <a href="/#work">Work</a>
-        <a href="/#stack">Stack</a>
-        <a href="/blog" class={currentPath === '/blog' ? 'active' : ''}>Blog</a>
-        <a href="/cv" class={currentPath === '/cv' ? 'active' : ''}>CV</a>
+      <nav id="site-nav" aria-label="Primary">
+        {nav.map((item) => (
+          <a
+            href={item.href}
+            class={currentPath === item.key ? 'active' : ''}
+            aria-current={currentPath === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
       </nav>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">Light</button>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav" aria-haspopup="true">☰</button>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
   <slot />
 </main>
 
 <footer class="site-footer">
-  <div class="container">© 2026 Raouf Ben Hassine · Tunisia (GMT+1)</div>
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <p class="footer-brand">Raouf Ben Hassine</p>
+        <p>Independent Software Engineering Consultant: backend engineering and systems integration.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/for-agencies">For agencies</a>
+        <a href="/about">About</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="/cv">CV</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Raouf Ben Hassine &middot; Tunisia (GMT+1)</span>
+      <span><a href="mailto:raouf.benhassine@proton.me">raouf.benhassine@proton.me</a></span>
+    </div>
+  </div>
 </footer>
 
 </body>
