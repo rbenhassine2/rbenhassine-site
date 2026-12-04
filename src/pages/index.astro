@@ -3,38 +3,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const services = [
   {
-    title: 'Systems integration',
-    body: 'Reliable connections between Salesforce, Odoo, payment and billing platforms, and custom backends, built to tolerate retries, schema drift and partial failures.',
+    title: 'Integration troubleshooting & recovery',
+    body: 'Investigate failed API calls, unreliable synchronization, recurring errors and incomplete data flows. Define and implement scoped corrective changes.',
     href: '/services#integration',
   },
   {
-    title: 'Backend engineering',
-    body: 'Maintainable Python services and APIs with Postgres: FastAPI, Django, async pipelines, and clean test coverage.',
-    href: '/services#backend',
-  },
-  {
-    title: 'Data engineering',
-    body: 'High-throughput, schema-tolerant synchronization between source systems and your database, without buffering everything in memory.',
+    title: 'Systems integration',
+    body: 'Connect CRMs, ERPs, APIs and internal applications through maintainable integrations designed around the systems and business rules involved.',
     href: '/case-study-3.html',
   },
   {
-    title: 'Business automation',
-    body: 'Webhooks, task routing and workflow automation that remove manual, error-prone steps from day-to-day operations.',
-    href: '/services#integration',
+    title: 'Data synchronization & migration',
+    body: 'Address missing, duplicate or inconsistent records; design synchronization and migration processes with explicit mapping, reconciliation and validation.',
+    href: '/services#migration',
   },
   {
-    title: 'Technical troubleshooting',
-    body: 'Structured diagnosis of slow, flaky or broken integrations and Apex code: root-cause hypotheses, then fixes.',
-    href: '/services#audit',
+    title: 'Backend reliability & performance',
+    body: 'Investigate slow APIs, processing bottlenecks and recurring backend failures, then implement and validate targeted improvements.',
+    href: '/services#backend',
+  },
+  {
+    title: 'Backend engineering',
+    body: 'Develop and extend maintainable Python backend services, APIs and data-processing components for well-defined requirements.',
+    href: '/work',
+  },
+  {
+    title: 'Business automation',
+    body: 'Connect existing systems and automate repetitive business workflows where the requirements, data and failure handling can be clearly defined.',
+    href: '/services#integration-rescue',
   },
 ];
 
 const featuredWork = [
   {
-    title: 'Salesforce ↔ Odoo synchronization',
-    context: 'Replaced a rigid vendor pipeline with a streaming, schema-tolerant sync engine for a US education company.',
-    result: '~20,000 records synchronized per hour, with cross-system foreign keys and safe concurrent runs.',
-    stack: 'Salesforce Bulk API · Python · Postgres · Odoo',
+    title: 'Salesforce-to-Postgres data synchronization',
+    context: 'Replaced a rigid schema-matching pipeline with a streaming, schema-tolerant sync engine for a US education company.',
+    result: '~20,000 records synchronized per hour, tolerating schema drift and cross-system foreign keys.',
+    stack: 'Salesforce Bulk API · Python · Postgres',
     href: '/case-study-3.html',
   },
   {
@@ -54,17 +59,16 @@ const featuredWork = [
 ];
 
 const steps = [
-  { title: 'Introductory discussion', body: 'A short call or email to understand what you are trying to accomplish and whether I can help.' },
-  { title: 'Scoping', body: 'For well-defined work I provide a fixed-scope proposal. For unclear or complex systems, a paid assessment clarifies the problem first.' },
-  { title: 'Proposal', body: 'A written plan of work, deliverables and a fixed price agreed before implementation starts.' },
-  { title: 'Implementation', body: 'I build in your repositories with review, tests and documentation, and keep you updated along the way.' },
-  { title: 'Handover', body: 'Working code, documentation and a clear explanation of what changed and how to operate it.' },
+  { title: 'Discuss the problem', body: 'Understand the current system, symptoms, constraints and desired outcome.' },
+  { title: 'Agree on scope', body: 'Define the deliverables and access needed. Use a paid diagnostic when the problem requires deeper investigation.' },
+  { title: 'Implement and validate', body: 'Make agreed changes, test them against the defined requirements and document relevant findings.' },
+  { title: 'Hand over', body: 'Provide the agreed deliverables, documentation and any remaining recommendations.' },
 ];
 ---
 
 <BaseLayout
-  title="Raouf Ben Hassine | Independent Software Engineering Consultant"
-  description="Independent software engineering consultant for backend systems and integrations: Python, PostgreSQL, Salesforce and Odoo. Remote from Tunisia (GMT+1)."
+  title="Raouf Ben Hassine | Backend & Systems Integration Consultant"
+  description="Independent software engineering consultant specializing in integration troubleshooting, data synchronization, migration and backend reliability."
   currentPath="/"
 >
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -83,11 +87,11 @@ const steps = [
 
   <section class="hero container">
     <p class="eyebrow">Independent Software Engineering Consultant</p>
-    <h1>I build, connect and improve business-critical software systems.</h1>
-    <p class="lede">I help businesses and engineering teams solve complex integration challenges, automate operations, improve application reliability and build maintainable backend systems.</p>
-    <p class="meta-line">Available for remote consulting, fixed-scope projects and agency partnerships.</p>
+    <h1>I fix, integrate and improve business-critical software systems.</h1>
+    <p class="lede">I help businesses and engineering teams resolve complex integration failures, data inconsistencies, migration challenges and backend reliability problems.</p>
+    <p class="meta-line">Available for fixed-scope technical interventions, specialist subcontracting and suitable remote engineering contracts.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="/contact">Discuss your project</a>
+      <a class="btn btn-primary" href="/contact">Discuss your technical problem</a>
       <a class="btn btn-secondary" href="/work">View selected work</a>
     </div>
   </section>
@@ -103,7 +107,7 @@ const steps = [
         <span class="label">records synchronized per hour by a Salesforce-to-Postgres incremental sync engine.</span>
       </div>
       <div class="evidence-item">
-        <span class="num">60 → 35</span>
+        <span class="num">60 &rarr; 35</span>
         <span class="label">Salesforce triggers consolidated into one deterministic entry point across 35 objects.</span>
       </div>
     </div>
@@ -112,7 +116,7 @@ const steps = [
   <section id="services" class="container section">
     <div class="section-head">
       <h2>How I can help</h2>
-      <p>Most engagements fall into one of these areas. Each leads to a concrete deliverable, not just advice.</p>
+      <p>From investigating a failing integration to implementing a new backend service, I help teams address difficult technical problems in existing and evolving software systems.</p>
     </div>
     <div class="cards">
       {services.map((s) => (
@@ -124,14 +128,17 @@ const steps = [
       ))}
     </div>
     <p style="margin-top: 24px;">
-      Working with a software agency or an ERP partner? See how I support delivery teams on the <a href="/for-agencies">For agencies</a> page.
+      <a href="/services">Explore services &rarr;</a>
+    </p>
+    <p style="margin-top: 8px;">
+      Working with a software agency or an ERP partner? <a href="/for-agencies">Specialist support for agencies</a>.
     </p>
   </section>
 
   <section id="work" class="container section">
     <div class="section-head">
       <h2>Selected work</h2>
-      <p>A few recent projects, written with the business problem first.</p>
+      <p>Selected engineering projects demonstrating integration design, data synchronization, technical problem solving and backend development in real software systems.</p>
     </div>
     <div class="work">
       {featuredWork.map((w) => (
@@ -152,7 +159,7 @@ const steps = [
   <section id="process" class="container section">
     <div class="section-head">
       <h2>Working together</h2>
-      <p>A clear, low-commitment path from first conversation to handover.</p>
+      <p>We begin with a short discussion of your system, the problem and the desired outcome. If the issue requires deeper investigation, I propose a scoped diagnostic. Implementation work proceeds with agreed deliverables, access requirements and acceptance criteria.</p>
     </div>
     <ol class="process">
       {steps.map((s) => (
@@ -162,9 +169,6 @@ const steps = [
         </li>
       ))}
     </ol>
-    <p style="margin-top: 20px; font-size: 0.95rem;">
-      An introductory discussion is a conversation about your problem, not free engineering work. If I need to look at your code or data in detail before I can scope the work, that happens as a short paid assessment.
-    </p>
   </section>
 
   <section id="about" class="container section">
@@ -175,15 +179,15 @@ const steps = [
       I am an independent software engineering consultant working from Tunisia (GMT+1) with full overlap of European working hours. For six years I have built, refactored and integrated business systems, working across Salesforce (Apex, Service Cloud, Lightning), Python backends (Django, FastAPI), PostgreSQL, and Odoo.
     </p>
     <p>
-      I work in English, French and Arabic, and I take on fixed-scope projects, short-term engineering support and paid diagnostics. <a href="/about">More about how I work</a> &middot; <a href="/cv">View my CV</a>.
+      I work in English, French and Arabic, and I am open to suitable remote engineering contracts, fixed-scope consulting engagements and specialist subcontracting. <a href="/about">More about how I work</a> &middot; <a href="/cv">View my CV</a>.
     </p>
   </section>
 
   <div class="cta-band">
-    <h2>Have an integration, backend or automation challenge?</h2>
-    <p>Tell me what you are trying to accomplish. I will tell you how I would approach it, and whether I am the right fit.</p>
+    <h2>Have a difficult integration or backend problem?</h2>
+    <p>Tell me what is happening, which systems are involved and what you need to achieve. We can determine whether a focused technical engagement makes sense.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="/contact">Get in touch</a>
+      <a class="btn btn-primary" href="/contact">Discuss your technical problem</a>
       <a class="btn btn-secondary" href="/services">See services</a>
     </div>
   </div>

@@ -4,10 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const studies = [
   {
     href: '/case-study-3.html',
-    title: 'Salesforce ↔ Odoo synchronization',
-    context: 'Replaced a rigid vendor pipeline with a streaming, schema-tolerant sync engine for a US education company.',
-    result: '~20,000 records synchronized per hour, with cross-system foreign keys and safe concurrent runs.',
-    tags: ['Salesforce', 'Odoo', 'Postgres', 'Python'],
+    title: 'Salesforce-to-Postgres data synchronization',
+    context: 'Replaced a rigid schema-matching pipeline with a streaming, schema-tolerant sync engine for a US education company.',
+    result: '~20,000 records synchronized per hour, tolerating schema drift and cross-system foreign keys.',
+    tags: ['Salesforce', 'Postgres', 'Python', 'Bulk API'],
   },
   {
     href: '/case-study-checkout-reliability.html',
@@ -35,7 +35,7 @@ const studies = [
 
 <BaseLayout
   title="Work | Raouf Ben Hassine"
-  description="Selected case studies: Salesforce-to-Odoo synchronization, checkout reliability, trigger architecture and support platform modernization."
+  description="Selected case studies: Salesforce-to-Postgres data synchronization, checkout reliability, trigger architecture and support platform modernization."
   currentPath="/work"
 >
   <section class="page-hero container">

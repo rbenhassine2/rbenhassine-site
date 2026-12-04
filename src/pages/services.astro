@@ -4,79 +4,132 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const offers = [
   {
     id: 'integration',
-    name: 'Integration Health Check',
-    problem: 'Your team is seeing failed API calls, inconsistent data between systems, or an integration nobody fully understands. You need clarity before you commit to a fix.',
+    name: 'Integration Diagnostics',
+    description: 'A focused investigation when an integration is failing, behaving inconsistently or producing unexpected data, and the underlying cause is not yet clear.',
+    problems: 'Failed API requests, missing or duplicate records, inconsistent synchronization, recurring integration errors, or unexplained behavior between systems.',
     deliverables: [
-      'A written review of the current integration: data flow, failure points and error handling',
-      'Root-cause hypotheses for the failures you are seeing, ranked by likelihood and impact',
-      'A prioritized remediation plan with a rough estimate of the work involved',
+      'A review of the available logs, sample data, integration configuration and relevant implementation details, within the agreed scope.',
+      'Written findings, observed symptoms, and likely causes supported by available evidence.',
+      'Prioritized remediation recommendations and an outline of the next implementation steps, where appropriate.',
     ],
-    boundaries: 'A health check is a focused review, not a rewrite. It ends with a plan you can implement yourself or hand to me for the next step.',
+    boundary: 'This is a paid, scoped investigation rather than an implementation engagement. Findings depend on the evidence and access available. Production changes are not included unless separately agreed.',
+    cta: 'Discuss an integration diagnostic',
     evidence: { href: '/case-study-checkout-reliability.html', label: 'How I diagnose integration failures' },
   },
   {
     id: 'integration-rescue',
     name: 'Integration Rescue Sprint',
-    problem: 'An existing integration is broken or unreliable, and it is already costing you time, money or customer trust. You need it fixed, tested and documented.',
+    description: 'A focused implementation engagement to address a defined problem in an existing integration or synchronization process.',
+    problems: 'Unreliable CRM-to-ERP synchronization, recurring API failures, incorrect field mappings, inconsistent records, or integration changes that have disrupted existing workflows.',
     deliverables: [
-      'The agreed fixes implemented in your codebase',
-      'Tests that cover the failure scenarios you hit in production',
-      'Documentation of what changed and how to operate it',
-      'A handover session so your team can maintain it going forward',
+      'Scoped corrective changes to the affected integration or supporting backend components.',
+      'Tests and validation against agreed scenarios and acceptance criteria.',
+      'Documentation of the changes, relevant limitations and handover recommendations.',
     ],
-    boundaries: 'A sprint is scoped to agreed fixes. I do not guarantee a root cause is resolvable before I have assessed your access, code and data.',
+    boundary: 'Scope is agreed before implementation. If the cause or affected systems are not sufficiently understood, an initial diagnostic may be needed. Larger rewrites and unrelated changes are scoped separately.',
+    cta: 'Discuss an integration problem',
     evidence: { href: '/case-study-checkout-reliability.html', label: 'A recent integration rescue' },
   },
   {
-    id: 'backend',
-    name: 'Backend Engineering Sprint',
-    problem: 'Your team or agency has a scoped backlog of backend work and needs additional, reliable engineering capacity to ship it.',
+    id: 'migration',
+    name: 'Data Migration & Reconciliation',
+    description: 'Plan and implement controlled data migrations, investigate discrepancies between systems, and establish repeatable processes for checking data consistency.',
+    problems: 'Missing or duplicate records, conflicting field values, legacy-to-new-system migrations, mismatched relationships, or synchronization discrepancies across business applications.',
     deliverables: [
-      'Tested, reviewed implementation delivered as pull requests to your repository',
-      'APIs, services, data pipelines or automation built to your existing standards',
-      'Documentation and, where useful, automated tests in your CI',
+      'Documented mapping, transformation and reconciliation rules for the agreed dataset.',
+      'Scoped migration scripts or data-processing changes, where implementation is included.',
+      'Validation checks and a report of discrepancies, exceptions and relevant limitations.',
+      'Handover notes covering agreed execution procedures and rollback considerations where applicable.',
     ],
-    boundaries: 'A sprint delivers the agreed scope. It is not a retainer; follow-up work is scoped and agreed separately.',
-    evidence: { href: '/case-study-3.html', label: 'Backend and data work I have shipped' },
+    boundary: 'Destructive operations, production migrations and changes to authoritative data require separately agreed access, validation and execution procedures. Business rules and source-of-truth decisions must be confirmed with the relevant stakeholders.',
+    cta: 'Discuss a migration or data consistency problem',
+    evidence: { href: '/case-study-3.html', label: 'Data synchronization experience' },
+  },
+  {
+    id: 'backend',
+    name: 'Backend Reliability & Performance Sprint',
+    description: 'Investigate and address backend reliability issues, processing bottlenecks and performance problems, or implement a well-defined extension to an existing backend system.',
+    problems: 'Slow APIs, inefficient database queries, unreliable background tasks, data-processing bottlenecks, and backend components that require maintenance or new functionality.',
+    deliverables: [
+      'Investigation or implementation within an agreed technical scope.',
+      'Targeted code, database or processing changes where appropriate.',
+      'Tests, relevant measurements where feasible, and documentation of the implemented work.',
+    ],
+    boundary: 'Performance targets and validation methods are agreed after reviewing the system. New development is available for clearly defined requirements; unrelated features and larger architectural changes are scoped separately.',
+    cta: 'Discuss a backend challenge',
+    evidence: { href: '/case-study-checkout-reliability.html', label: 'A backend reliability fix' },
   },
   {
     id: 'audit',
     name: 'Salesforce Technical Audit',
-    problem: 'Your Apex has grown complex: multiple triggers per object, unclear execution order, governor-limit pressure, or technical debt that makes every change risky.',
+    description: 'A technical review of existing Salesforce implementations, focusing on custom automation, integration behavior, technical debt and maintainability.',
+    problems: 'Complex Apex trigger structures, inconsistent automation, integration errors, difficult-to-maintain custom logic, and risks in existing data-processing workflows.',
     deliverables: [
-      'An architecture assessment of your org\u2019s automation and trigger code',
-      'A prioritized list of risks and technical debt, with impact and effort estimates',
-      'Concrete, sequenced recommendations for modernization',
+      'Review of agreed Apex, automation and integration components.',
+      'Written findings covering relevant risks, maintainability concerns and observed implementation behavior.',
+      'Prioritized recommendations for follow-up investigation or remediation.',
     ],
-    boundaries: 'An audit is a review and a plan. Implementation of the recommendations is scoped and priced separately.',
+    boundary: 'This is an assessment of the agreed technical scope, not a security certification or a comprehensive review of every part of the Salesforce organization. Implementation is scoped separately.',
+    cta: 'Discuss a Salesforce technical audit',
     evidence: { href: '/case-study-1.html', label: 'A trigger architecture modernization' },
   },
 ];
 
 const models = [
+  { title: 'Paid diagnostic', body: 'A short, scoped investigation that clarifies an unclear problem before any larger commitment.' },
   { title: 'Fixed-scope projects', body: 'A defined problem, a written plan of work and a fixed price agreed before I start.' },
   { title: 'Short-term engineering support', body: 'Focused sprints of 1\u20133 weeks that slot into your existing delivery process.' },
-  { title: 'Paid diagnostics', body: 'When the problem is unclear, a short paid assessment clarifies it before any larger commitment.' },
 ];
 ---
 
 <BaseLayout
-  title="Services | Raouf Ben Hassine"
-  description="Fixed-scope integration, backend and Salesforce consulting: health checks, rescue sprints, backend engineering and technical audits."
+  title="Integration, Data & Backend Engineering Services | Raouf Ben Hassine"
+  description="Scoped integration diagnostics, rescue projects, data migration and reconciliation, backend engineering and Salesforce technical audits."
   currentPath="/services"
 >
   <section class="page-hero container">
     <p class="eyebrow">Services</p>
-    <h1>Focused engineering work, scoped and priced up front.</h1>
+    <h1>Integration, data and backend engineering services</h1>
     <p class="lede">
-      I help businesses and agencies fix, integrate and improve the systems that run their operations. Most work is delivered as a fixed-scope engagement with a written plan and a price agreed before implementation.
+      I help businesses and engineering teams investigate difficult technical problems, restore unreliable integrations, migrate and reconcile data, and build or improve backend systems. Engagements are scoped around specific deliverables, whether you need an initial diagnosis or hands-on implementation.
     </p>
   </section>
 
   <section class="container section">
     <div class="section-head">
+      <h2>What I offer</h2>
+      <p>Each engagement is defined by the problem it solves, what you receive, and where its limits are.</p>
+    </div>
+
+    {offers.map((o) => (
+      <div id={o.id} class="offer" style="border-top: 1px solid var(--border); padding: 28px 0; margin-bottom: 8px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.25rem;">{o.name}</h3>
+        <p style="margin: 0 0 14px;">{o.description}</p>
+        <p style="margin: 0 0 14px;"><strong style="color: var(--text);">Typical problems:</strong> {o.problems}</p>
+        <p style="margin: 0 0 6px;"><strong style="color: var(--text);">Typical deliverables:</strong></p>
+        <ul style="margin: 0 0 14px; padding-left: 20px; color: var(--muted);">
+          {o.deliverables.map((d) => <li style="margin: 4px 0;">{d}</li>)}
+        </ul>
+        <p style="margin: 0 0 14px;"><strong style="color: var(--text);">Boundary:</strong> {o.boundary}</p>
+        <p style="margin: 0 0 16px;"><a href={o.evidence.href}>{o.evidence.label} &rarr;</a></p>
+        <a class="btn btn-secondary" href="/contact">{o.cta}</a>
+      </div>
+    ))}
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>Start with a clearly defined problem</h2>
+    </div>
+    <p>You do not need to commit to a large implementation before understanding the problem. We can begin with a short introductory discussion and, when needed, a paid diagnostic with defined scope and deliverables.</p>
+    <p>Initial assessments can use sanitized logs, sample data, screen sharing or appropriately restricted read-only access, depending on the system and the investigation required.</p>
+    <p>Implementation work is agreed in advance, with clear deliverables, review processes and acceptance criteria. Where applicable, changes are delivered through your existing repositories and deployment procedures. Production access and deployment responsibilities are agreed separately.</p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
       <h2>Engagement models</h2>
-      <p>Pricing is agreed after a short scoping conversation. It depends on the size and state of your system, not a fixed menu.</p>
+      <p>Engagements can take the form of a paid diagnostic, a fixed-scope implementation project or a short-term engineering engagement. Scope, access requirements, deliverables, schedule and commercial terms are agreed before work begins.</p>
     </div>
     <div class="cards">
       {models.map((m) => (
@@ -88,32 +141,11 @@ const models = [
     </div>
   </section>
 
-  <section class="container section">
-    <div class="section-head">
-      <h2>What I offer</h2>
-      <p>Each engagement below is defined by the problem it solves, what you receive, and where its limits are.</p>
+  <div class="cta-band">
+    <h2>Not sure which service fits your situation?</h2>
+    <p>Describe the systems involved, what is not working as expected and the outcome you want. I can help determine whether a diagnostic, a remediation sprint or another scoped engagement is the appropriate next step.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact">Discuss your technical problem</a>
     </div>
-
-    {offers.map((o) => (
-      <div id={o.id} class="offer" style="border-top: 1px solid var(--border); padding: 28px 0; margin-bottom: 8px;">
-        <h3 style="margin: 0 0 10px; font-size: 1.25rem;">{o.name}</h3>
-        <p style="margin: 0 0 14px;"><strong style="color: var(--text);">The problem:</strong> {o.problem}</p>
-        <p style="margin: 0 0 6px;"><strong style="color: var(--text);">What you get:</strong></p>
-        <ul style="margin: 0 0 14px; padding-left: 20px; color: var(--muted);">
-          {o.deliverables.map((d) => <li style="margin: 4px 0;">{d}</li>)}
-        </ul>
-        <p style="margin: 0 0 14px;"><strong style="color: var(--text);">Boundaries:</strong> {o.boundaries}</p>
-        <p style="margin: 0 0 16px;"><a href={o.evidence.href}>{o.evidence.label} &rarr;</a></p>
-        <a class="btn btn-secondary" href="/contact">Discuss this engagement</a>
-      </div>
-    ))}
-
-    <div class="cta-band" style="margin: 32px 0 0;">
-      <h2>Not sure which fits?</h2>
-      <p>Describe the system and the problem. I will tell you which engagement makes sense, or whether the answer is a short paid assessment first.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/contact">Describe your project</a>
-      </div>
-    </div>
-  </section>
+  </div>
 </BaseLayout>
